@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CIA ICT Cyber Security | Digital Safety Campaign</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="#top">CIA ICT Cyber Security</a>
+  <nav aria-label="Main">
+    <a href="#spot">Spot a scam</a><a href="#programme">Programme</a><a href="#schedule">Schedule</a><a href="#tips">Quick wins</a><a href="#join">Join</a><a href="#admin" id="adminNavLink" hidden>Admin</a>
+  </nav>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div>
+    <h1>A month of learning to stay safe online.</h1>
+    <p class="lead">CIA ICT Cyber Security runs a public digital-safety campaign with workshops, campus visits, community clinics and hands-on challenges. You leave with habits you can use the same day.</p>
+    <a class="btn" href="#join">Join the campaign</a><a class="btn alt" href="#programme">See what’s on</a>
+  </div>
+  <div class="phone" id="spot">
+    <div class="meta">SMS from “GT-ALERT” · try it: tap every warning sign</div>
+    <p class="sms" id="sms">
+      <button data-f="0" aria-pressed="false">Dear customer,</button> your account has been restricted. Verify your <button data-f="1" aria-pressed="false">BVN and PIN</button> now at <button data-f="2" aria-pressed="false">http://gtb-secure-verify.top/login</button> <button data-f="3" aria-pressed="false">within 2 hours</button> or lose access.
+    </p>
+    <div class="score" aria-live="polite"><span id="count">0 of 4</span> warning signs found<small id="why">Tap the phrases that look suspicious.</small></div>
+  </div>
+</div>
+</main>
+
+<section id="programme">
+  <h2>What the campaign includes</h2>
+  <p class="sub">Five ways to take part. Pick one or do them all.</p>
+  <div class="tracks">
+    <div class="track"><h3>Workshops</h3><p>Short practical sessions on passwords, phishing, mobile money and social media safety.</p></div>
+    <div class="track"><h3>Campus tours</h3><p>Our team visits schools and universities to teach students how to protect their accounts and their reputation.</p></div>
+    <div class="track"><h3>Community clinics</h3><p>Bring your phone. We help you set up two-step login, clean up app permissions and recover hacked accounts.</p></div>
+    <div class="track"><h3>Fellowships</h3><p>Volunteers train to teach digital safety in their own neighbourhoods and organisations.</p></div>
+    <div class="track"><h3>Challenges</h3><p>Weekly tasks, such as securing your email, that turn what you learned into action.</p></div>
+  </div>
+</section>
+
+<section id="schedule">
+  <h2>Campaign schedule</h2>
+  <p class="sub">Replace these placeholders with your real dates and venues.</p>
+  <ol class="weeks">
+    <li><b>Week 1: Accounts and passwords</b><span>Launch event, workshops, first challenge. Date and venue to be announced.</span></li>
+    <li><b>Week 2: Scams and fraud</b><span>Campus tours and phishing drills. Date and venue to be announced.</span></li>
+    <li><b>Week 3: Phones and money</b><span>Community clinics on mobile banking and app safety. Date and venue to be announced.</span></li>
+    <li><b>Week 4: Teach others</b><span>Fellowship showcase and closing session. Date and venue to be announced.</span></li>
+  </ol>
+</section>
+
+<section id="tips">
+  <h2>Four quick wins today</h2>
+  <p class="sub">You don’t need to wait for an event to get safer.</p>
+  <div class="tips">
+    <div class="tip"><h3>Turn on two-step login</h3><p>Do it first for email, WhatsApp and your bank. It stops most account takeovers.</p></div>
+    <div class="tip"><h3>Never share codes</h3><p>No real bank or agent asks for your OTP, PIN or BVN by call, SMS or chat.</p></div>
+    <div class="tip"><h3>Check the link first</h3><p>Go to the app or website yourself instead of tapping a link in a message.</p></div>
+    <div class="tip"><h3>Use a unique password</h3><p>A password manager or a long phrase for your email protects everything else.</p></div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="join">
+    <div>
+      <h2>Take part</h2>
+      <p class="sub">Tell us how you’d like to join and we’ll send details when dates are confirmed.</p>
+    </div>
+    <div>
+      <label>Full name<input id="n" autocomplete="name"></label>
+      <label>Email or phone<input id="c" autocomplete="email"></label>
+      <label>I’m joining as
+        <select id="r"><option>Participant</option><option>Student</option><option>Community group</option><option>Volunteer or fellow</option><option>Partner organisation</option></select>
+      </label>
+      <button class="btn" id="go" type="button">Register interest</button>
+      <div class="ok" id="msg" hidden role="status"></div>
+    </div>
+  </div>
+</section>
+
+<section id="admin" hidden>
+  <h2>Admin panel</h2>
+  <p class="sub">Only visible to the owner and editors of this page. Shows sign-ups from the form below.</p>
+  <div id="adminStatus"></div>
+  <div id="adminList"></div>
+</section>
+</div>
+
+<footer><div class="wrap">CIA ICT Cyber Security · Add your address, email and social links here. This page is a starting template.</div></footer>
+
+<script>
+(function(){
+  var why=["A real bank usually uses your name, not a generic greeting.","Banks never ask for your BVN or PIN by SMS.","The link imitates a bank, but the domain is not the bank’s and ends in .top.","Pressure to act fast is a classic scam tactic."];
+  var btns=document.querySelectorAll(".sms button"),count=document.getElementById("count"),w=document.getElementById("why");
+  btns.forEach(function(b){b.addEventListener("click",function(){
+    var on=b.getAttribute("aria-pressed")==="true";
+    b.setAttribute("aria-pressed",on?"false":"true");
+    var n=document.querySelectorAll('.sms button[aria-pressed="true"]').length;
+    count.textContent=n+" of 4";
+    w.textContent=on?"Tap the phrases that look suspicious.":why[+b.dataset.f];
+    if(n===4)w.textContent="All four found. Delete it, don’t reply, and report it to your bank.";
+  });});
+  document.getElementById("go").addEventListener("click",async function(){
+    var n=document.getElementById("n").value.trim(),c=document.getElementById("c").value.trim(),r=document.getElementById("r").value,m=document.getElementById("msg");
+    m.hidden=false;
+    if(!n||!c){m.textContent="Please enter your name and an email or phone number.";return;}
+    try{
+      var db=window.claude?await claude.use("db"):null;
+      if(db){
+        await db.collection("signups").add({name:n,contact:c,role:r,ts:Date.now()});
+        m.textContent="Thanks, "+n+". Your interest is saved.";
+        return;
+      }
+    }catch(e){}
+    m.textContent="Thanks, "+n+". Noted for this visit — it couldn't be saved on our end, please also reach us directly.";
+  });
+})();
+
+(async function initAdmin(){
+  try{
+    if(!window.claude)return;
+    var user=await claude.use("user");
+    if(!user)return;
+    var isAdmin=await user.canEdit();
+    if(!isAdmin)return;
+    document.getElementById("adminNavLink").hidden=false;
+    var section=document.getElementById("admin");
+    section.hidden=false;
+    var status=document.getElementById("adminStatus"),list=document.getElementById("adminList");
+    var db=await claude.use("db");
+    if(!db){status.textContent="Data store unavailable in this view.";return;}
+    status.textContent="Loading sign-ups…";
+    var timeout=setTimeout(function(){status.textContent="Still loading — this may be out of date.";},10000);
+    db.collection("signups").orderBy("ts","desc").limit(200).onSnapshot(function(snap){
+      clearTimeout(timeout);
+      status.textContent=snap.empty?"No sign-ups yet.":(snap.size+" sign-up"+(snap.size===1?"":"s"));
+      list.innerHTML="";
+      snap.docs.forEach(function(doc){
+        var d=doc.data()||{};
+        var row=document.createElement("div");row.className="adminRow";
+        var info=document.createElement("div");
+        var nameEl=document.createElement("strong");nameEl.textContent=d.name||"(no name)";
+        var metaEl=document.createElement("div");metaEl.className="adminMeta";
+        var bits=[d.contact,d.role,d.ts?new Date(d.ts).toLocaleString():""].filter(Boolean);
+        metaEl.textContent=bits.join(" · ");
+        info.appendChild(nameEl);info.appendChild(metaEl);
+        var del=document.createElement("button");del.className="adminDel";del.type="button";del.textContent="Remove";
+        del.addEventListener("click",function(){db.doc("signups/"+doc.id)["delete"]().catch(function(){});});
+        row.appendChild(info);row.appendChild(del);
+        list.appendChild(row);
+      });
+    },function(){
+      clearTimeout(timeout);
+      status.textContent="Couldn't load sign-ups right now.";
+    });
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
